@@ -32,10 +32,9 @@ Run the server directly with the .NET SDK:
 dotnet run --configuration Release
 ```
 
-## Create a standalone executable
+## Publish a release build
 
-The following commands publish a self-contained, single-file executable for
-each supported Linux or Windows architecture:
+Publish a self-contained, single-file executable for Linux:
 
 ```bash
 dotnet publish SUFFERING-Server-Software.csproj \
@@ -47,13 +46,24 @@ dotnet publish SUFFERING-Server-Software.csproj \
   --output publish/linux-x64
 ```
 
-Replace `linux-x64` with `linux-arm64`, `win-x64`, or `win-arm64` as needed.
-The executable is output as `publish/<runtime>/SufferingServer` on Linux or
-`publish/<runtime>/SufferingServer.exe` on Windows.
+Replace `linux-x64` with `linux-arm64` for Linux ARM64. Windows release
+archives are single-file but framework-dependent to reduce their size, so
+they require the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+for the matching Windows architecture.
 
-macOS releases are provided as a universal `.app` bundle containing both
-`osx-x64` and `osx-arm64` binaries. The release workflow creates this bundle
-on a macOS runner.
+macOS releases are provided as a smaller, framework-dependent universal
+command-line build containing both `osx-x64` and `osx-arm64` binaries. Install
+the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for
+your Mac before running it. After extracting the archive, run it from Terminal:
+
+```bash
+unzip SufferingServer-macos-universal.zip -d SufferingServer
+cd SufferingServer
+./SufferingServer
+```
+
+The server requires an interactive terminal; launching it from Finder will
+not provide the console input it needs.
 
 ## Download a release
 

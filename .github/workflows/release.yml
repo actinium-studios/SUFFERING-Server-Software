@@ -60,12 +60,16 @@ jobs:
         include:
           - rid: linux-x64
             archive: tar.gz
+            self-contained: true
           - rid: linux-arm64
             archive: tar.gz
+            self-contained: true
           - rid: win-x64
             archive: zip
+            self-contained: false
           - rid: win-arm64
             archive: zip
+            self-contained: false
     steps:
       - uses: actions/checkout@v4
 
@@ -78,7 +82,7 @@ jobs:
           dotnet publish ${{ env.PROJECT }}
           -c Release
           -r ${{ matrix.rid }}
-          --self-contained true
+          --self-contained ${{ matrix.self-contained }}
           -p:PublishSingleFile=true
           -p:DebugType=None
           -o publish/${{ matrix.rid }}
@@ -99,7 +103,7 @@ jobs:
           name: ${{ env.APP_NAME }}-${{ matrix.rid }}
           path: ${{ env.APP_NAME }}-${{ matrix.rid }}.*
 
-  # macOS universal .app (arm64 + x64 merged with lipo)
+  # macOS universal CLI archive (arm64 + x64 merged with lipo)
   macos-universal:
     needs: tag
     runs-on: macos-latest
@@ -115,7 +119,7 @@ jobs:
           for rid in osx-arm64 osx-x64; do
             dotnet publish ${{ env.PROJECT }} \
               -c Release -r $rid \
-              --self-contained true \
+              --self-contained false \
               -p:DebugType=None \
               -o publish/$rid
           done
@@ -139,29 +143,11 @@ jobs:
             fi
           done
 
-      - name: Build .app bundle
+      - name: Package universal CLI
         run: |
-          APP="${{ env.APP_NAME }}.app"
-          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-          cp -R publish/universal/. "$APP/Contents/MacOS/"
-          chmod +x "$APP/Contents/MacOS/${{ env.APP_NAME }}"
-          cat > "$APP/Contents/Info.plist" <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>CFBundleName</key><string>${{ env.APP_NAME }}</string>
-            <key>CFBundleIdentifier</key><string>com.example.${{ env.APP_NAME }}</string>
-            <key>CFBundleExecutable</key><string>${{ env.APP_NAME }}</string>
-            <key>CFBundleVersion</key><string>1.0</string>
-            <key>CFBundlePackageType</key><string>APPL</string>
-            <key>LSMinimumSystemVersion</key><string>11.0</string>
-          </dict>
-          </plist>
-          EOF
-          # Apple Silicon refuses unsigned binaries; ad-hoc sign at minimum
-          codesign --force --deep -s - "$APP"
-          ditto -c -k --keepParent "$APP" "${{ env.APP_NAME }}-macos-universal.zip"
+          chmod +x publish/universal/${{ env.APP_NAME }}
+          cd publish/universal
+          ditto -c -k . "$GITHUB_WORKSPACE/${{ env.APP_NAME }}-macos-universal.zip"
 
       - uses: actions/upload-artifact@v4
         with:
