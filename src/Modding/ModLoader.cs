@@ -134,8 +134,10 @@ public sealed class ModLoader
     private void LogDisabledNotice()
     {
         if (_firstLaunch)
+        {
             Log.Warning("First launch: mods are DISABLED by default. To enable Lua mods, open config.yaml, set enable_mods to true, and restart the server.");
-        else if (Directory.Exists(ModsDir) && Directory.EnumerateDirectories(ModsDir).Any())
+            Log.Information("First launch: This is your first launch of this server. For more help, visit our documentation at https://docs.actinium.top/SUFFERING-Server-Software/gettingStarted.html");
+        }        else if (Directory.Exists(ModsDir) && Directory.EnumerateDirectories(ModsDir).Any())
             Log.Warning("Mods are disabled, so the folders in mods/ were not loaded. Set enable_mods to true in config.yaml to use them.");
     }
 }
