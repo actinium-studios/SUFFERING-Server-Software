@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SufferingServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.0.0.2")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.0.2+ebef6283ea2a21396275e48136c0c512d4063cd7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.0.2+ddef97c5df63842de538737f974a8b4730eece3b")]
 [assembly: System.Reflection.AssemblyProductAttribute("SufferingServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SufferingServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.0.0.2")]

@@ -1,0 +1,92 @@
+# The modding API, described once.
+# tools/gen_blockly.py turns this file into the Blockly blocks, the Lua code generators,
+# the block toolbox and the VS Code (LuaLS) type stubs, so they can never drift apart.
+#
+# When you add something to ModSandbox.cs, add it here too and re-run the generator.
+#
+# Types:  String, Number, Boolean, Any, or one of the types declared below.
+#         Add [] for a list, e.g. Player[].
+# Messages: {name} marks where an argument goes in the block, e.g. "send {text} to everyone".
+
+api_version: 1
+
+# Block colours (Blockly hue, 0-360) and the order categories appear in the toolbox.
+categories:
+  Game: 160
+  Players: 20
+  Utility: 290
+
+types:
+  Player:
+    category: Players
+    fields:
+      - name: id
+        type: Number
+        message: "id of {self}"
+        description: The player's network id.
+      - name: address
+        type: String
+        message: "address of {self}"
+        description: The IP address the player connected from.
+    methods:
+      - name: kick
+        message: "kick {self}"
+        description: Disconnects the player from the server.
+
+events:
+  - name: server_start
+    message: "when the server starts"
+    description: Runs once, after the server is listening.
+  - name: server_stop
+    message: "when the server stops"
+    description: Runs when the server is shutting down.
+  - name: tick
+    message: "every server tick"
+    description: Runs once per server tick (about 20 times a second).
+  - name: player_join
+    message: "when a player joins"
+    description: Runs when a player connects.
+    args:
+      - { name: player, type: Player }
+  - name: player_leave
+    message: "when a player leaves"
+    description: Runs when a player disconnects.
+    args:
+      - { name: player, type: Player }
+      - { name: reason, type: String }
+
+functions:
+  - name: log
+    category: Utility
+    message: "log {text}"
+    description: Writes a line to the server log, tagged with your mod's name.
+    args:
+      - { name: text, type: String }
+
+  - name: game.broadcast
+    category: Game
+    message: "send message {text} to everyone"
+    description: Sends a chat message to everyone. For now this only prints to the server console.
+    args:
+      - { name: text, type: String }
+
+  - name: game.player_count
+    category: Game
+    message: "number of players online"
+    description: How many players are connected right now.
+    returns: Number
+
+  - name: game.get_player
+    category: Game
+    message: "player with id {id}"
+    description: Finds a connected player by id. Gives nothing if there is no such player.
+    args:
+      - { name: id, type: Number }
+    returns: Player
+
+  - name: game.players
+    category: Game
+    message: "all players"
+    description: A list of every connected player.
+    returns: Player[]
+    

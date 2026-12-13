@@ -5,6 +5,12 @@ using SUFFERING;
 
 namespace SUFFERING_Server_Software.Modding;
 
+/// <summary>
+/// Loads Lua mods from the mods/ folder and feeds them server events.
+/// Each mod gets its own sandboxed Lua state (see <see cref="ModSandbox"/>).
+/// When enable_mods is false in config.yaml this class does nothing.
+/// Everything here runs on the server tick thread (Lua states are not thread-safe).
+/// </summary>
 public sealed class ModLoader
 {
     private const string ModsDir = "mods";
@@ -25,11 +31,13 @@ public sealed class ModLoader
 
         if (!_enabled) return;
 
+        // C# events are additive, so this runs alongside the existing handlers in Program.cs
         listener.PeerConnectedEvent += p => Fire("player_join", new LuaPlayer(net, p));
         listener.PeerDisconnectedEvent += (p, info) =>
             Fire("player_leave", new LuaPlayer(net, p), info.Reason.ToString());
     }
 
+    /// <summary>Call once after the server is listening. Loads the mods and fires server_start.</summary>
     public void Start()
     {
         if (!_enabled)
@@ -47,14 +55,18 @@ public sealed class ModLoader
         Fire("server_start");
     }
 
+    /// <summary>Call once per server tick.</summary>
     public void Tick() => Fire("tick");
 
+    /// <summary>Call when the server is shutting down.</summary>
     public void Stop() => Fire("server_stop");
 
+    /// <summary>Calls every handler registered for <paramref name="eventName"/>.</summary>
     public void Fire(string eventName, params object[] args)
     {
         if (!_handlers.TryGetValue(eventName, out var list)) return;
 
+        // Copy, in case a handler registers more handlers while we iterate
         foreach (var handler in list.ToArray())
         {
             try
@@ -63,6 +75,7 @@ public sealed class ModLoader
             }
             catch (InterpreterException ex)
             {
+                // One bad mod must never take the server down
                 Log.Error("[{Mod}] error in '{Event}': {Message}", handler.ModId, eventName, ex.DecoratedMessage);
             }
         }
@@ -107,10 +120,23 @@ public sealed class ModLoader
             return;
         }
 
+        // Read the code and check it BEFORE anything runs. A mod that fails here never executes a line.
+        var source = File.ReadAllText(entry);
+        var violations = ModScanner.Scan(source);
+        if (violations.Count > 0)
+        {
+            Log.Error("Mod: {Id} tried to run code that is not allowed to run", id);
+            foreach (var v in violations.Take(5))
+                Log.Warning("  main.lua line {Line}: '{Name}' is not available to mods", v.Line, v.Name);
+            if (violations.Count > 5)
+                Log.Warning("  ...and {More} more", violations.Count - 5);
+            return;
+        }
+
         var script = ModSandbox.Create(id, _net, (eventName, fn) => Subscribe(id, eventName, fn));
         try
         {
-            script.DoString(File.ReadAllText(entry), null, $"{id}/main.lua");
+            script.DoString(source, null, $"{id}/main.lua");
             _loadedCount++;
 
             var authors = manifest.Authors.Count > 0 ? $" by {string.Join(", ", manifest.Authors)}" : "";
