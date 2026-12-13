@@ -2,6 +2,10 @@
 Yes its exactly what it sounds like :3
 
 
+> [!IMPORTANT]
+> If you need help with setup please refer to https://docs.actinium.top/SUFFERING-Server-Software/gettingStarted.html
+
+
 ## Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -62,3 +66,31 @@ Choose the archive matching your operating system and CPU architecture:
 - `SufferingServer-win-x64.zip`
 - `SufferingServer-win-arm64.zip`
 - `SufferingServer-macos-universal.zip`
+
+## License
+
+SUFFERING Server Software is licensed under the
+[Mozilla Public License 2.0](LICENSE).
+
+MPL-2.0 applies to the source and executable portions covered by this
+repository. Modifications to covered source files must remain available under
+the MPL-2.0, and distributions must provide the applicable source-code
+information required by the license.
+
+### Third-party libraries
+
+The project also distributes or depends on the following libraries. Their
+licenses remain separate from and do not replace the project's MPL-2.0 license:
+
+| Library | Version | Purpose | License |
+| --- | --- | --- | --- |
+| [LiteNetLib](https://github.com/RevenantX/LiteNetLib) | 2.1.5 | Reliable UDP networking | [MIT](https://licenses.nuget.org/MIT) |
+| [MoonSharp](https://www.moonsharp.org/) | 2.0.0 | Lua scripting engine | [MIT](https://github.com/moonsharp-devs/moonsharp/blob/master/LICENSE) |
+| [Serilog](https://serilog.net/) | 4.4.2 | Structured logging | [Apache-2.0](https://licenses.nuget.org/Apache-2.0) |
+| [Serilog.Sinks.Console](https://github.com/serilog/serilog-sinks-console) | 6.1.2 | Console log output | [Apache-2.0](https://licenses.nuget.org/Apache-2.0) |
+| [Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file) | 8.0.0 | File log output | [Apache-2.0](https://licenses.nuget.org/Apache-2.0) |
+| [YamlDotNet](https://github.com/aaubry/YamlDotNet) | 18.1.1 | YAML parsing and serialization | [MIT](https://licenses.nuget.org/MIT) |
+
+Copyright and license notices for these libraries are included with their
+NuGet packages. Review each upstream license before redistributing a packaged
+build.

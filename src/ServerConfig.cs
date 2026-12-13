@@ -10,13 +10,17 @@ public sealed class ServerConfig
     public int TickRate { get; set; } = 20;
     public int MaxPlayers { get; set; } = 20;
     public string Motd { get; set; } = "SUFFERING Server";
+    public bool EnableMods { get; set; } = false;
+
+    [YamlIgnore]
+    public bool IsFirstLaunch { get; private set; }
 
     public static ServerConfig LoadOrCreate(string path)
     {
         if (!File.Exists(path))
         {
             File.WriteAllText(path, Template(new ServerConfig()));
-            return new ServerConfig();
+            return new ServerConfig { IsFirstLaunch = true };
         }
 
         var deserializer = new DeserializerBuilder()
@@ -64,5 +68,9 @@ public sealed class ServerConfig
 
         # Message of the day
         motd: "{d.Motd}"
+
+        # Enable Lua mods, loaded from the mods/ folder. Disabled by default.
+        # Mods run in a sandbox, but only install mods from sources you trust.
+        enable_mods: {(d.EnableMods ? "true" : "false")}
         """ + "\n";
 }

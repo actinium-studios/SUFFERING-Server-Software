@@ -6,6 +6,7 @@ using LiteNetLib;
 using Serilog;
 using SUFFERING_Server_Software;
 using SUFFERING_Server_Software.Commands;
+using SUFFERING_Server_Software.Modding;
 using SUFFERING;
 
 if (Console.IsInputRedirected || Console.IsOutputRedirected)
@@ -57,6 +58,8 @@ listener.NetworkReceiveEvent += (p, reader, channel, method) =>
     reader.Recycle();
 };
 
+var mods = new ModLoader(config, net, listener);
+
 if (!net.Start(config.Port))
 {
     Log.Fatal("Could not bind UDP port {Port}. Is another server already using it?", config.Port);
@@ -66,6 +69,7 @@ if (!net.Start(config.Port))
 Log.Information("SUFFERING Server {Version} (protocol {Protocol}) on {Os} {Arch}",
     Protocol.GameVersion, Protocol.Version, RuntimeInformation.OSDescription, RuntimeInformation.ProcessArchitecture);
 Log.Information("SUFFERING server listening on UDP {Port} (max {Max} players)", config.Port, config.MaxPlayers);
+mods.Start();
 
 var registry = new CommandRegistry();
 registry.RegisterAllFrom(Assembly.GetExecutingAssembly());
@@ -115,6 +119,7 @@ try
         }
 
         net.PollEvents();
+        mods.Tick();
 
         var took = Stopwatch.GetElapsedTime(t0).TotalMilliseconds;
         if (took > tickMs * 2)
@@ -124,6 +129,7 @@ try
 catch (OperationCanceledException) { }
 
 Log.Information("Stopping server...");
+mods.Stop();
 net.DisconnectAll();
 net.Stop();
 await Log.CloseAndFlushAsync();
