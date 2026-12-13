@@ -1,90 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
-      "KeraLua/1.4.9": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/KeraLua.dll": {
-            "related": ".pdb;.xml"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/KeraLua.dll": {
-            "related": ".pdb;.xml"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/android-arm/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "android-arm"
-          },
-          "runtimes/android-arm64/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "android-arm64"
-          },
-          "runtimes/android-x64/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "android-x64"
-          },
-          "runtimes/android-x86/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "android-x86"
-          },
-          "runtimes/ios/native/liblua54.framework/Info.plist": {
-            "assetType": "native",
-            "rid": "ios"
-          },
-          "runtimes/ios/native/liblua54.framework/liblua54": {
-            "assetType": "native",
-            "rid": "ios"
-          },
-          "runtimes/linux-arm64/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "linux-arm64"
-          },
-          "runtimes/linux-x64/native/liblua54.so": {
-            "assetType": "native",
-            "rid": "linux-x64"
-          },
-          "runtimes/maccatalyst/native/liblua54.framework/Info.plist": {
-            "assetType": "native",
-            "rid": "maccatalyst"
-          },
-          "runtimes/maccatalyst/native/liblua54.framework/liblua54": {
-            "assetType": "native",
-            "rid": "maccatalyst"
-          },
-          "runtimes/osx/native/liblua54.dylib": {
-            "assetType": "native",
-            "rid": "osx"
-          },
-          "runtimes/tvos/native/liblua54.framework/Info.plist": {
-            "assetType": "native",
-            "rid": "tvos"
-          },
-          "runtimes/tvos/native/liblua54.framework/liblua54": {
-            "assetType": "native",
-            "rid": "tvos"
-          },
-          "runtimes/win-arm/native/lua54.dll": {
-            "assetType": "native",
-            "rid": "win-arm"
-          },
-          "runtimes/win-arm64/native/lua54.dll": {
-            "assetType": "native",
-            "rid": "win-arm64"
-          },
-          "runtimes/win-x64/native/lua54.dll": {
-            "assetType": "native",
-            "rid": "win-x64"
-          },
-          "runtimes/win-x86/native/lua54.dll": {
-            "assetType": "native",
-            "rid": "win-x86"
-          }
-        }
-      },
       "LiteNetLib/2.1.5": {
         "type": "package",
         "compile": {
@@ -98,23 +15,20 @@
           }
         }
       },
-      "NLua/1.7.9": {
+      "MoonSharp/2.0.0": {
         "type": "package",
-        "dependencies": {
-          "KeraLua": "1.4.9"
-        },
         "compile": {
-          "lib/net8.0/NLua.dll": {
-            "related": ".pdb"
+          "lib/netstandard1.6/MoonSharp.Interpreter.dll": {
+            "related": ".deps.json;.pdb;.xml"
           }
         },
         "runtime": {
-          "lib/net8.0/NLua.dll": {
-            "related": ".pdb"
+          "lib/netstandard1.6/MoonSharp.Interpreter.dll": {
+            "related": ".deps.json;.pdb;.xml"
           }
         }
       },
-      "Serilog/4.4.0": {
+      "Serilog/4.4.2": {
         "type": "package",
         "compile": {
           "lib/net10.0/Serilog.dll": {
@@ -130,39 +44,39 @@
           "buildTransitive/Serilog.targets": {}
         }
       },
-      "Serilog.Sinks.Console/6.1.1": {
+      "Serilog.Sinks.Console/6.1.2": {
         "type": "package",
         "dependencies": {
-          "Serilog": "4.0.0"
+          "Serilog": "4.4.2"
         },
         "compile": {
-          "lib/net8.0/Serilog.Sinks.Console.dll": {
+          "lib/net10.0/Serilog.Sinks.Console.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/Serilog.Sinks.Console.dll": {
+          "lib/net10.0/Serilog.Sinks.Console.dll": {
             "related": ".xml"
           }
         }
       },
-      "Serilog.Sinks.File/7.0.0": {
+      "Serilog.Sinks.File/8.0.0": {
         "type": "package",
         "dependencies": {
-          "Serilog": "4.2.0"
+          "Serilog": "4.4.2"
         },
         "compile": {
-          "lib/net9.0/Serilog.Sinks.File.dll": {
+          "lib/net10.0/Serilog.Sinks.File.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net9.0/Serilog.Sinks.File.dll": {
+          "lib/net10.0/Serilog.Sinks.File.dll": {
             "related": ".xml"
           }
         }
       },
-      "YamlDotNet/18.1.0": {
+      "YamlDotNet/18.1.1": {
         "type": "package",
         "compile": {
           "lib/net10.0/YamlDotNet.dll": {
@@ -178,80 +92,6 @@
     }
   },
   "libraries": {
-    "KeraLua/1.4.9": {
-      "sha512": "oxor0U3bFxMRLY9TQ9QjDiiX1ojH2se5ei1T0hsSovqE+gAkC7ucqvApWBoClHUPOOsp/taWtzbZ+ZfP0Q4Nsw==",
-      "type": "package",
-      "path": "keralua/1.4.9",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE",
-        "build/net46/KeraLua.targets",
-        "keralua.1.4.9.nupkg.sha512",
-        "keralua.nuspec",
-        "lib/MonoAndroid/KeraLua.dll",
-        "lib/MonoAndroid/KeraLua.pdb",
-        "lib/MonoAndroid/KeraLua.xml",
-        "lib/net46/KeraLua.dll",
-        "lib/net46/KeraLua.pdb",
-        "lib/net46/KeraLua.xml",
-        "lib/net8.0/KeraLua.dll",
-        "lib/net8.0/KeraLua.pdb",
-        "lib/net8.0/KeraLua.xml",
-        "lib/net9.0-android28/KeraLua.dll",
-        "lib/net9.0-android28/KeraLua.pdb",
-        "lib/net9.0-android28/KeraLua.xml",
-        "lib/net9.0-ios11.0/KeraLua.dll",
-        "lib/net9.0-ios11.0/KeraLua.pdb",
-        "lib/net9.0-ios11.0/KeraLua.xml",
-        "lib/net9.0-maccatalyst13.0/KeraLua.dll",
-        "lib/net9.0-maccatalyst13.0/KeraLua.pdb",
-        "lib/net9.0-maccatalyst13.0/KeraLua.xml",
-        "lib/net9.0-macos10.13/KeraLua.dll",
-        "lib/net9.0-macos10.13/KeraLua.pdb",
-        "lib/net9.0-macos10.13/KeraLua.xml",
-        "lib/net9.0-tvos11.0/KeraLua.dll",
-        "lib/net9.0-tvos11.0/KeraLua.pdb",
-        "lib/net9.0-tvos11.0/KeraLua.xml",
-        "lib/netstandard2.0/KeraLua.dll",
-        "lib/netstandard2.0/KeraLua.pdb",
-        "lib/netstandard2.0/KeraLua.xml",
-        "lib/uap10.0/KeraLua.dll",
-        "lib/uap10.0/KeraLua.pdb",
-        "lib/uap10.0/KeraLua.pri",
-        "lib/uap10.0/KeraLua.xml",
-        "lib/xamarinios/KeraLua.dll",
-        "lib/xamarinios/KeraLua.pdb",
-        "lib/xamarinios/KeraLua.xml",
-        "lib/xamarinmac/KeraLua.dll",
-        "lib/xamarinmac/KeraLua.pdb",
-        "lib/xamarinmac/KeraLua.xml",
-        "lib/xamarintvos/KeraLua.dll",
-        "lib/xamarintvos/KeraLua.pdb",
-        "lib/xamarintvos/KeraLua.xml",
-        "runtimes/android-arm/native/liblua54.so",
-        "runtimes/android-arm64/native/liblua54.so",
-        "runtimes/android-x64/native/liblua54.so",
-        "runtimes/android-x86/native/liblua54.so",
-        "runtimes/ios/native/liblua54.framework/Info.plist",
-        "runtimes/ios/native/liblua54.framework/liblua54",
-        "runtimes/linux-arm64/native/liblua54.so",
-        "runtimes/linux-x64/native/liblua54.so",
-        "runtimes/maccatalyst/native/liblua54.framework/Info.plist",
-        "runtimes/maccatalyst/native/liblua54.framework/liblua54",
-        "runtimes/osx/native/liblua54.dylib",
-        "runtimes/tvos/native/liblua54.framework/Info.plist",
-        "runtimes/tvos/native/liblua54.framework/liblua54",
-        "runtimes/win-arm/native/lua54.dll",
-        "runtimes/win-arm64/native/lua54.dll",
-        "runtimes/win-x64/native/lua54.dll",
-        "runtimes/win-x86/native/lua54.dll",
-        "runtimes/win10-arm/nativeassets/uap10.0/lua54.dll",
-        "runtimes/win10-arm64/nativeassets/uap10.0/lua54.dll",
-        "runtimes/win10-x64/nativeassets/uap10.0/lua54.dll",
-        "runtimes/win10-x86/nativeassets/uap10.0/lua54.dll"
-      ]
-    },
     "LiteNetLib/2.1.5": {
       "sha512": "inIiisoxrbxLgTPeKDzkfdEVuQuITo/cCdZYrNs0iUNTlg1AnnTi2orYqHL5Dqz0yo5qeOX5zvywh0RIUi675g==",
       "type": "package",
@@ -269,49 +109,38 @@
         "litenetlib.nuspec"
       ]
     },
-    "NLua/1.7.9": {
-      "sha512": "fRTEILixMFY6dfidmYacS4qEgUDKJyi8dyYHfiLZAoBxItA9PvBLyIqMwPzqtJY4kHNRbmeoDJNGzeD90US4lg==",
+    "MoonSharp/2.0.0": {
+      "sha512": "uiAcRh7d+53k3xW9pFDJfAFVw4RnjHVCJG05M3oPAVEVwPtFavhg1H/IpC6So4X1j9kJlzuLlA3OghhPcIvc5A==",
       "type": "package",
-      "path": "nlua/1.7.9",
+      "path": "moonsharp/2.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "LICENSE",
-        "lib/MonoAndroid/NLua.dll",
-        "lib/MonoAndroid/NLua.pdb",
-        "lib/net46/NLua.dll",
-        "lib/net46/NLua.pdb",
-        "lib/net8.0/NLua.dll",
-        "lib/net8.0/NLua.pdb",
-        "lib/net9.0-android28/NLua.dll",
-        "lib/net9.0-android28/NLua.pdb",
-        "lib/net9.0-ios11.0/NLua.dll",
-        "lib/net9.0-ios11.0/NLua.pdb",
-        "lib/net9.0-maccatalyst13.0/NLua.dll",
-        "lib/net9.0-maccatalyst13.0/NLua.pdb",
-        "lib/net9.0-macos10.13/NLua.dll",
-        "lib/net9.0-macos10.13/NLua.pdb",
-        "lib/net9.0-tvos11.0/NLua.dll",
-        "lib/net9.0-tvos11.0/NLua.pdb",
-        "lib/netstandard2.0/NLua.dll",
-        "lib/netstandard2.0/NLua.pdb",
-        "lib/uap10.0/NLua.dll",
-        "lib/uap10.0/NLua.pdb",
-        "lib/uap10.0/NLua.pri",
-        "lib/xamarinios/NLua.dll",
-        "lib/xamarinios/NLua.pdb",
-        "lib/xamarinmac/NLua.dll",
-        "lib/xamarinmac/NLua.pdb",
-        "lib/xamarintvos/NLua.dll",
-        "lib/xamarintvos/NLua.pdb",
-        "nlua.1.7.9.nupkg.sha512",
-        "nlua.nuspec"
+        "lib/net35-client/MoonSharp.Interpreter.dll",
+        "lib/net35-client/MoonSharp.Interpreter.pdb",
+        "lib/net35-client/MoonSharp.Interpreter.xml",
+        "lib/net40-client/MoonSharp.Interpreter.dll",
+        "lib/net40-client/MoonSharp.Interpreter.pdb",
+        "lib/net40-client/MoonSharp.Interpreter.xml",
+        "lib/netcore/MoonSharp.Interpreter.deps.json",
+        "lib/netcore/MoonSharp.Interpreter.dll",
+        "lib/netcore/MoonSharp.Interpreter.pdb",
+        "lib/netcore/MoonSharp.Interpreter.xml",
+        "lib/netstandard1.6/MoonSharp.Interpreter.deps.json",
+        "lib/netstandard1.6/MoonSharp.Interpreter.dll",
+        "lib/netstandard1.6/MoonSharp.Interpreter.pdb",
+        "lib/netstandard1.6/MoonSharp.Interpreter.xml",
+        "lib/portable-net4+sl5+wp8+win8/MoonSharp.Interpreter.dll",
+        "lib/portable-net4+sl5+wp8+win8/MoonSharp.Interpreter.pdb",
+        "lib/portable-net4+sl5+wp8+win8/MoonSharp.Interpreter.xml",
+        "moonsharp.2.0.0.nupkg.sha512",
+        "moonsharp.nuspec"
       ]
     },
-    "Serilog/4.4.0": {
-      "sha512": "ZC6Le3rr4TVJJjS4KsQAesxeF1EhW9qcZmmG7eP5Y2G3+gTGkJEUXkq4+tZNPtyp05I0wWOxnIjwtxFweJsObw==",
+    "Serilog/4.4.2": {
+      "sha512": "EHiwlKBDv4JwehMjA9PAFyWVLAuWaxQIwj22mDsBuNC4CQlSWNld7G4b/zI945Im/sgcW+IcBzljCGg8D9kkng==",
       "type": "package",
-      "path": "serilog/4.4.0",
+      "path": "serilog/4.4.2",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -333,19 +162,21 @@
         "lib/net9.0/Serilog.xml",
         "lib/netstandard2.0/Serilog.dll",
         "lib/netstandard2.0/Serilog.xml",
-        "serilog.4.4.0.nupkg.sha512",
+        "serilog.4.4.2.nupkg.sha512",
         "serilog.nuspec"
       ]
     },
-    "Serilog.Sinks.Console/6.1.1": {
-      "sha512": "8jbqgjUyZlfCuSTaJk6lOca465OndqOz3KZP6Cryt/IqZYybyBu7GP0fE/AXBzrrQB3EBmQntBFAvMVz1COvAA==",
+    "Serilog.Sinks.Console/6.1.2": {
+      "sha512": "+TfoBGhzjA8nfC2zvhOC44RuHPHjqNzSQcmlamH0G12T5gu0uRjg3xqwbD4BbYwMkXisK89IVowBnj4R++klwQ==",
       "type": "package",
-      "path": "serilog.sinks.console/6.1.1",
+      "path": "serilog.sinks.console/6.1.2",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
         "icon.png",
+        "lib/net10.0/Serilog.Sinks.Console.dll",
+        "lib/net10.0/Serilog.Sinks.Console.xml",
         "lib/net462/Serilog.Sinks.Console.dll",
         "lib/net462/Serilog.Sinks.Console.xml",
         "lib/net471/Serilog.Sinks.Console.dll",
@@ -354,20 +185,25 @@
         "lib/net6.0/Serilog.Sinks.Console.xml",
         "lib/net8.0/Serilog.Sinks.Console.dll",
         "lib/net8.0/Serilog.Sinks.Console.xml",
+        "lib/net9.0/Serilog.Sinks.Console.dll",
+        "lib/net9.0/Serilog.Sinks.Console.xml",
         "lib/netstandard2.0/Serilog.Sinks.Console.dll",
         "lib/netstandard2.0/Serilog.Sinks.Console.xml",
-        "serilog.sinks.console.6.1.1.nupkg.sha512",
+        "serilog.sinks.console.6.1.2.nupkg.sha512",
         "serilog.sinks.console.nuspec"
       ]
     },
-    "Serilog.Sinks.File/7.0.0": {
-      "sha512": "fKL7mXv7qaiNBUC71ssvn/dU0k9t0o45+qm2XgKAlSt19xF+ijjxyA3R6HmCgfKEKwfcfkwWjayuQtRueZFkYw==",
+    "Serilog.Sinks.File/8.0.0": {
+      "sha512": "qqLAP6BHLoOLsrwC/zsAFu/D60EyCUNyeYKtXkfF1nP6wVcJIlWRrE8hSZhpjeRrHgpL53lB+BSd1iKgITJ6AA==",
       "type": "package",
-      "path": "serilog.sinks.file/7.0.0",
+      "path": "serilog.sinks.file/8.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
+        "icon.png",
+        "lib/net10.0/Serilog.Sinks.File.dll",
+        "lib/net10.0/Serilog.Sinks.File.xml",
         "lib/net462/Serilog.Sinks.File.dll",
         "lib/net462/Serilog.Sinks.File.xml",
         "lib/net471/Serilog.Sinks.File.dll",
@@ -380,15 +216,14 @@
         "lib/net9.0/Serilog.Sinks.File.xml",
         "lib/netstandard2.0/Serilog.Sinks.File.dll",
         "lib/netstandard2.0/Serilog.Sinks.File.xml",
-        "serilog-sink-nuget.png",
-        "serilog.sinks.file.7.0.0.nupkg.sha512",
+        "serilog.sinks.file.8.0.0.nupkg.sha512",
         "serilog.sinks.file.nuspec"
       ]
     },
-    "YamlDotNet/18.1.0": {
-      "sha512": "5K+9KFg2TdTl7VXv88Qzi/0lqK6JFoNP3lRuImPYGRV7K/QYklDyTrj4+A+KAki1JsQi6qKY+hDyY7d6WRqjrw==",
+    "YamlDotNet/18.1.1": {
+      "sha512": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg==",
       "type": "package",
-      "path": "yamldotnet/18.1.0",
+      "path": "yamldotnet/18.1.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -404,7 +239,7 @@
         "lib/netstandard2.0/YamlDotNet.xml",
         "lib/netstandard2.1/YamlDotNet.dll",
         "lib/netstandard2.1/YamlDotNet.xml",
-        "yamldotnet.18.1.0.nupkg.sha512",
+        "yamldotnet.18.1.1.nupkg.sha512",
         "yamldotnet.nuspec"
       ]
     }
@@ -412,11 +247,11 @@
   "projectFileDependencyGroups": {
     "net10.0": [
       "LiteNetLib >= 2.1.5",
-      "NLua >= 1.7.9",
-      "Serilog >= 4.4.0",
-      "Serilog.Sinks.Console >= 6.1.1",
-      "Serilog.Sinks.File >= 7.0.0",
-      "YamlDotNet >= 18.1.0"
+      "MoonSharp >= 2.0.0",
+      "Serilog >= 4.4.2",
+      "Serilog.Sinks.Console >= 6.1.2",
+      "Serilog.Sinks.File >= 8.0.0",
+      "YamlDotNet >= 18.1.1"
     ]
   },
   "packageFolders": {
@@ -439,11 +274,11 @@
         "net10.0"
       ],
       "sources": {
-        "/usr/lib64/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -458,35 +293,36 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "LiteNetLib": {
             "target": "Package",
             "version": "[2.1.5, )"
           },
-          "NLua": {
+          "MoonSharp": {
             "target": "Package",
-            "version": "[1.7.9, )"
+            "version": "[2.0.0, )"
           },
           "Serilog": {
             "target": "Package",
-            "version": "[4.4.0, )"
+            "version": "[4.4.2, )"
           },
           "Serilog.Sinks.Console": {
             "target": "Package",
-            "version": "[6.1.1, )"
+            "version": "[6.1.2, )"
           },
           "Serilog.Sinks.File": {
             "target": "Package",
-            "version": "[7.0.0, )"
+            "version": "[8.0.0, )"
           },
           "YamlDotNet": {
             "target": "Package",
-            "version": "[18.1.0, )"
+            "version": "[18.1.1, )"
           }
         },
         "imports": [
@@ -505,7 +341,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.405/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
